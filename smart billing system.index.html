@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Billing System</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+h2 {
+    text-align: center;
+}
+input, button {
+    padding: 8px;
+    margin: 5px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+table, th, td {
+    border: 1px solid #ccc;
+}
+th, td {
+    padding: 8px;
+    text-align: center;
+}
+.total {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 15px;
+}
+.btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.btn:hover {
+    background: #0056b3;
+}
+.delete-btn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Smart Billing System</h2>
+
+    <input type="text" id="itemName" placeholder="Item Name">
+    <input type="number" id="price" placeholder="Price">
+    <input type="number" id="qty" placeholder="Quantity">
+    <button class="btn" onclick="addItem()">Add Item</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="billBody"></tbody>
+    </table>
+
+    <div class="total">Grand Total: ₹ <span id="grandTotal">0</span></div>
+
+    <button class="btn" onclick="printBill()">Print Bill</button>
+</div>
+
+<script>
+let grandTotal = 0;
+
+function addItem() {
+    let name = document.getElementById("itemName").value;
+    let price = parseFloat(document.getElementById("price").value);
+    let qty = parseInt(document.getElementById("qty").value);
+
+    if (!name || isNaN(price) || isNaN(qty)) {
+        alert("Please enter valid item details");
+        return;
+    }
+
+    let total = price * qty;
+    grandTotal += total;
+
+    let table = document.getElementById("billBody");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = name;
+    row.insertCell(1).innerText = price;
+    row.insertCell(2).innerText = qty;
+    row.insertCell(3).innerText = total;
+
+    let delCell = row.insertCell(4);
+    let btn = document.createElement("button");
+    btn.innerText = "Delete";
+    btn.className = "delete-btn";
+    btn.onclick = function () {
+        grandTotal -= total;
+        document.getElementById("grandTotal").innerText = grandTotal;
+        row.remove();
+    };
+    delCell.appendChild(btn);
+
+    document.getElementById("grandTotal").innerText = grandTotal;
+
+    document.getElementById("itemName").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("qty").value = "";
+}
+
+function printBill() {
+    window.print();
+}
+</script>
+
+</body>
+</html>
